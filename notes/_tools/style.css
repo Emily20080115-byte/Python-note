@@ -27,3 +27,4 @@ blockquote{break-after:avoid;page-break-after:avoid}
 .pref{border:1.5px dashed #1f5fbf;background:#eef4ff;color:#1f5fbf;padding:6px 10px;margin:8px 0;border-radius:6px;font-size:14px;page-break-inside:avoid}
 .plabel{font-weight:bold;color:#fff;background:#1f5fbf;display:table;padding:2px 10px;border-radius:4px;margin-top:10px;break-after:avoid;page-break-after:avoid}
 .plabel span{font-weight:normal}
+.nlabel{font-size:11px;color:#888;margin:8px 0 -6px 0;break-after:avoid;page-break-after:avoid}

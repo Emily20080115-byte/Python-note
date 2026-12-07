@@ -4,6 +4,7 @@
 
 - 手抄版（要抄的文字和圖，程式碼的位置只放編號）：[notes/Python手抄筆記_全部.pdf](notes/Python手抄筆記_全部.pdf)
 - 程式碼列印版（全部程式碼＋執行結果，直接印出來貼）：[notes/Python程式碼_列印版.pdf](notes/Python程式碼_列印版.pdf)
+- 純程式碼（只有程式和執行結果，沒有說明文字，左上小字是編號）：[notes/Python純程式碼.pdf](notes/Python純程式碼.pdf)
 - 各章（Markdown，附圖）：
   - [Ch0 電腦科學入門](notes/ch00_電腦科學入門.md)
   - [Ch1 Python 入門 & 基本觀念](notes/ch01_開始.md)
