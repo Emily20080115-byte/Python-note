@@ -7,7 +7,7 @@ img{max-width:85%;max-height:250px;display:block;margin:8px auto}p:has(>img){mar
 blockquote{border-left:4px solid #d68910;margin:0;padding:4px 12px;background:#fff8e6}
 em{color:#666}hr{border:none;border-top:1px dashed #bbb}
 pre,table,img{page-break-inside:avoid}
-h1,h2,h3{break-after:avoid;page-break-after:avoid}
+h1,h2,h3,.plabel{break-after:avoid;page-break-after:avoid}
 /* Jupyter Notebook 樣式 */
 .cell{margin:10px 0;page-break-inside:avoid;break-inside:avoid}
 .inp,.outp{display:flex;align-items:flex-start}
@@ -24,3 +24,6 @@ h1,h2,h3{break-after:avoid;page-break-after:avoid}
 .hl .c,.hl .c1{color:#408080;font-style:italic}.hl .mi,.hl .mf,.hl .m{color:#080}
 .hl .o{color:#aa22ff}.hl .nf{color:#0000ff}.hl .nc,.hl .nn{color:#0000ff;font-weight:bold}
 blockquote{break-after:avoid;page-break-after:avoid}
+.pref{border:1.5px dashed #1f5fbf;background:#eef4ff;color:#1f5fbf;padding:6px 10px;margin:8px 0;border-radius:6px;font-size:14px;page-break-inside:avoid}
+.plabel{font-weight:bold;color:#fff;background:#1f5fbf;display:table;padding:2px 10px;border-radius:4px;margin-top:10px;break-after:avoid;page-break-after:avoid}
+.plabel span{font-weight:normal}
