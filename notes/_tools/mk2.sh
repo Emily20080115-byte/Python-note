@@ -4,9 +4,10 @@ set -e
 N=/mnt/project-files/notes
 python3 /tmp/nb/splitprint.py "$N/$1.md" "/tmp/build/$1.hand.md" "/tmp/build/$1.code.md" "$2" "$N/_tools/純程式碼_刪除編號.txt" >/dev/null
 cd /tmp/build
+python3 /tmp/nb/condense.py "$1.hand.md" "$1.hand.md"
 for v in hand code; do
   python3 /tmp/nb/nbrender.py "$1.$v.md" "$1.$v.nb.md"
-  pandoc "$1.$v.nb.md" -f markdown-native_divs-markdown_in_html_blocks -s --no-highlight --metadata title=" " -c /tmp/build/style.css --embed-resources -o "/tmp/build/$1.$v.html"
+  pandoc "$1.$v.nb.md" -f markdown-native_divs-markdown_in_html_blocks -s --no-highlight --metadata title=" " -c /tmp/build/style.css $( [ $v = hand ] && echo "-c /tmp/build/hand.css" ) --embed-resources -o "/tmp/build/$1.$v.html"
 done
 node pdf.js "/tmp/build/$1.hand.html" "$N/$1.pdf"
 node pdf.js "/tmp/build/$1.code.html" "/tmp/build/$1.code.pdf"
