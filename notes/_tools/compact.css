@@ -1,0 +1,12 @@
+.cell{margin:2px 0}
+.nlabel{margin:4px 0 -2px 0;font-size:10px}
+.plabel{margin-top:4px;font-size:13px}
+.outp pre{padding:2px 8px}
+.cell pre.src{padding:4px 8px}
+.pr{padding-top:4px}
+.cell pre{line-height:1.35}
+h1{border:none;margin:12px 0 4px}h2{margin:8px 0 4px}
+.cell{page-break-inside:auto;break-inside:auto}
+.inp{break-inside:avoid;page-break-inside:avoid}
+.outp{break-inside:auto}
+.outp pre{break-inside:auto}
