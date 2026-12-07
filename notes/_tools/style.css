@@ -1,0 +1,26 @@
+body{font-family:"WenQuanYi Zen Hei",sans-serif;max-width:800px;margin:auto;line-height:1.7;color:#222;font-size:15px}
+h1{color:#1f5fbf;border-bottom:3px solid #1f5fbf}h2{color:#1f5fbf;border-left:6px solid #1f5fbf;padding-left:8px}h3{color:#2e8b57}
+code{font-family:"DejaVu Sans Mono",monospace;background:#f4f1e8;padding:1px 4px;border-radius:3px;font-size:13px}
+pre{background:#f4f1e8;padding:10px;border-radius:6px;overflow:auto}pre code{background:none;padding:0;line-height:1.5}
+table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}th{background:#eef}
+img{max-width:85%;max-height:250px;display:block;margin:8px auto}p:has(>img){margin:0}
+blockquote{border-left:4px solid #d68910;margin:0;padding:4px 12px;background:#fff8e6}
+em{color:#666}hr{border:none;border-top:1px dashed #bbb}
+pre,table,img{page-break-inside:avoid}
+h1,h2,h3{break-after:avoid;page-break-after:avoid}
+/* Jupyter Notebook 樣式 */
+.cell{margin:10px 0;page-break-inside:avoid;break-inside:avoid}
+.inp,.outp{display:flex;align-items:flex-start}
+.pr{flex:0 0 68px;font-family:"DejaVu Sans Mono",monospace;font-size:12px;text-align:right;padding:6px 6px 0 0;color:#303f9f}
+.pr.o{color:#d84315}
+.cell pre{flex:1;margin:0;font-family:"DejaVu Sans Mono","WenQuanYi Zen Hei Mono",monospace;font-size:12.5px;line-height:1.45;white-space:pre-wrap;word-break:break-all;border-radius:2px}
+.cell pre.src{background:#f7f7f7;border:1px solid #cfcfcf;padding:6px 8px}
+.outp pre{background:#fff;padding:4px 8px}
+.outp pre.err{background:#fdd;padding:6px 8px}
+.syn{margin:10px 0 10px 68px;page-break-inside:avoid}.syn .lab{font-size:12px;color:#888}
+.syn pre{background:#fff;border:1px dashed #aaa;margin:2px 0;padding:6px 8px;font-family:"DejaVu Sans Mono",monospace;font-size:12.5px;line-height:1.45}
+.hl .k,.hl .kn,.hl .kc,.hl .ow{color:#008000;font-weight:bold}.hl .nb,.hl .bp{color:#008000}
+.hl .s,.hl .s1,.hl .s2,.hl .sa,.hl .si,.hl .se,.hl .sd{color:#ba2121}.hl .sa{color:#ba2121}
+.hl .c,.hl .c1{color:#408080;font-style:italic}.hl .mi,.hl .mf,.hl .m{color:#080}
+.hl .o{color:#aa22ff}.hl .nf{color:#0000ff}.hl .nc,.hl .nn{color:#0000ff;font-weight:bold}
+blockquote{break-after:avoid;page-break-after:avoid}

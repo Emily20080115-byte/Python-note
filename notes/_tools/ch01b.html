@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#fff;font-family:"WenQuanYi Zen Hei",sans-serif}
+.d{display:inline-block;padding:16px;background:#fffdf5;border:1px solid #e5dcc0;margin:10px}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+svg .code, svg .code text{font-family:"DejaVu Sans Mono",monospace}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<marker id="k" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+<marker id="r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+<marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker>
+<marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker>
+</defs></svg>
+<div class="d" id="hardware"><svg width="760" height="380" viewBox="0 0 760 380">
+<rect x="20" y="30" width="300" height="150" rx="8" fill="#fbe5cf" stroke="#a0522d" stroke-width="2"/>
+<text x="170" y="22" font-size="16" text-anchor="middle" font-weight="bold">CPU（中央處理器）</text>
+<rect x="35" y="45" width="135" height="40" rx="6" fill="#d6eaf8" stroke="#1f5fbf" stroke-width="2"/><text x="102.5" y="71.0" font-size="14" text-anchor="middle">運算邏輯單元 ALU</text>
+<rect x="180" y="45" width="125" height="40" rx="6" fill="#d6eaf8" stroke="#1f5fbf" stroke-width="2"/><text x="242.5" y="71.0" font-size="14" text-anchor="middle">控制單元 CU</text>
+<rect x="35" y="125" width="100" height="40" rx="6" fill="#d6eaf8" stroke="#1f5fbf" stroke-width="2"/><text x="85.0" y="151.0" font-size="14" text-anchor="middle">暫存器</text>
+<text x="102" y="104" font-size="12" text-anchor="middle" fill="#555">算數、比大小</text><text x="242" y="104" font-size="12" text-anchor="middle" fill="#555">指揮各部分</text><text x="200" y="150" font-size="12" fill="#555">暫存運算中的資料</text>
+<rect x="560" y="30" width="170" height="190" rx="8" fill="#e8f0ff" stroke="#1f5fbf" stroke-width="2"/>
+<text x="645" y="58" font-size="16" text-anchor="middle" font-weight="bold">主記憶體 RAM</text>
+<text x="645" y="82" font-size="13" text-anchor="middle">放「正在執行」的</text><text x="645" y="100" font-size="13" text-anchor="middle">程式和資料</text>
+<text x="645" y="130" font-size="13" text-anchor="middle" fill="#c0392b">⚠ 關機就消失</text>
+<text x="645" y="160" font-size="13" text-anchor="middle" fill="#666">（揮發性）</text>
+<line x1="325" y1="85" x2="552" y2="85" stroke="#c0392b" stroke-width="2.5" marker-end="url(#r)"/>
+<line x1="555" y1="115" x2="328" y2="115" stroke="#c0392b" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="440" y="75" font-size="13" text-anchor="middle" fill="#c0392b">寫回結果</text>
+<text x="440" y="138" font-size="13" text-anchor="middle" fill="#c0392b">讀指令、讀資料</text>
+<rect x="160" y="270" width="570" height="90" rx="8" fill="#e9f7d2" stroke="#2e8b57" stroke-width="2"/>
+<text x="250" y="262" font-size="15" text-anchor="middle" font-weight="bold">輸入／輸出裝置（I/O）</text>
+<g font-size="14" text-anchor="middle"><text x="225" y="320">鍵盤</text><text x="300" y="320">螢幕</text><text x="375" y="320">印表機</text>
+<ellipse cx="490" cy="314" rx="62" ry="28" fill="none" stroke="#c0392b" stroke-width="2"/><text x="490" y="320" font-weight="bold">硬碟／光碟</text><text x="640" y="320">…</text></g>
+<path d="M500,268 Q520,230 600,222" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="290" y="238" font-size="13" fill="#c0392b">程式要執行 → 先從硬碟載入 RAM</text>
+<text x="20" y="215" font-size="13" fill="#666">★ CPU 不直接讀硬碟，</text><text x="20" y="233" font-size="13" fill="#666">一定透過 RAM</text>
+</svg></div><div class="d" id="floatbits"><svg width="720" height="230" viewBox="0 0 720 230">
+<text x="10" y="25" font-size="16" font-weight="bold">浮點數在記憶體裡分三段存（★ Python 的 float 是 64 bits）</text>
+<rect x="20" y="50" width="60" height="50" fill="#fdecea" stroke="#c0392b" stroke-width="2"/><text x="50" y="81" font-size="18" text-anchor="middle">S</text>
+<rect x="80" y="50" width="200" height="50" fill="#fff3d6" stroke="#d68910" stroke-width="2"/><text x="180" y="81" font-size="18" text-anchor="middle">指數</text>
+<rect x="280" y="50" width="420" height="50" fill="#e8f0ff" stroke="#1f5fbf" stroke-width="2"/><text x="490" y="81" font-size="18" text-anchor="middle">小數（有效數字）</text>
+<g font-size="14" text-anchor="middle"><text x="50" y="122">1 bit</text><text x="180" y="122">11 bits</text><text x="490" y="122">52 bits</text>
+<text x="50" y="142" fill="#c0392b">正負號 ±</text><text x="180" y="142" fill="#d68910">小數點移幾位</text><text x="490" y="142" fill="#1f5fbf">數字本身（位數有限！）</text></g>
+<text x="10" y="180" font-size="14">很像科學記號：−3.15 = <tspan fill="#c0392b">−</tspan> <tspan fill="#1f5fbf">1.575</tspan> × 2<tspan font-size="11" dy="-6" fill="#d68910">1</tspan></text>
+<text x="10" y="210" font-size="14" fill="#c0392b">☞ 3.15 換成二進位是無限小數，存不完只好截斷 → 實際存的是 3.1499999…</text>
+</svg></div></body></html>

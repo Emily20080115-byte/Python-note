@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const [,,i,o]=process.argv;const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+i);await p.waitForTimeout(500);await p.pdf({path:o,format:'A4',margin:{top:'15mm',bottom:'15mm',left:'12mm',right:'12mm'},printBackground:true});await b.close();})();
