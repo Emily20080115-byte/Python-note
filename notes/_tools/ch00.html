@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#fff;font-family:"WenQuanYi Zen Hei",sans-serif}
+.d{display:inline-block;padding:16px;background:#fffdf5;border:1px solid #e5dcc0;margin:10px}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+svg .code, svg .code text{font-family:"DejaVu Sans Mono",monospace}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<marker id="k" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+<marker id="r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+<marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker>
+<marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker>
+</defs></svg>
+<div class="d" id="ppt"><svg width="860" height="300" viewBox="0 0 860 300">
+<text x="20" y="26" font-size="18" font-weight="bold" fill="#1f5fbf">Program → Process → Thread</text>
+<rect x="20" y="50" width="200" height="200" rx="10" fill="#eee" stroke="#777"/>
+<text x="120" y="80" font-size="17" text-anchor="middle" font-weight="bold">Program（程式）</text>
+<text x="120" y="110" font-size="14" text-anchor="middle">存在硬碟裡的檔案</text>
+<text x="120" y="135" font-size="14" text-anchor="middle">例：hello.py</text>
+<text x="120" y="170" font-size="14" text-anchor="middle" fill="#c0392b">「死的」</text>
+<text x="120" y="195" font-size="13" text-anchor="middle" fill="#555">不佔 RAM、CPU 不執行</text>
+<line x1="225" y1="150" x2="320" y2="150" stroke="#c0392b" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="272" y="138" font-size="13" text-anchor="middle" fill="#c0392b">執行</text>
+<text x="272" y="172" font-size="12" text-anchor="middle" fill="#c0392b">載入 RAM</text>
+<rect x="325" y="50" width="510" height="230" rx="10" fill="#e8f4ff" stroke="#1f5fbf" stroke-width="2"/>
+<text x="580" y="80" font-size="17" text-anchor="middle" font-weight="bold" fill="#1f5fbf">Process（程序）：正在執行的程式，「活的」</text>
+<text x="580" y="104" font-size="13" text-anchor="middle" fill="#555">佔用 RAM、CPU 會去執行；同一個 program 可以開很多個 process</text>
+<g font-size="14" text-anchor="middle">
+<rect x="350" y="120" width="140" height="140" rx="8" fill="#fff" stroke="#2e8b57"/><text x="420" y="145" fill="#2e8b57" font-weight="bold">Thread 1</text>
+<path d="M420 160 q15 12 0 24 q-15 12 0 24 q15 12 0 24" fill="none" stroke="#2e8b57" stroke-width="2"/>
+<rect x="510" y="120" width="140" height="140" rx="8" fill="#fff" stroke="#2e8b57"/><text x="580" y="145" fill="#2e8b57" font-weight="bold">Thread 2</text>
+<path d="M580 160 q15 12 0 24 q-15 12 0 24 q15 12 0 24" fill="none" stroke="#2e8b57" stroke-width="2"/>
+<rect x="670" y="120" width="140" height="140" rx="8" fill="#fff" stroke="#2e8b57"/><text x="740" y="145" fill="#2e8b57" font-weight="bold">Thread 3</text>
+<path d="M740 160 q15 12 0 24 q-15 12 0 24 q15 12 0 24" fill="none" stroke="#2e8b57" stroke-width="2"/>
+</g>
+<text x="580" y="296" font-size="13" text-anchor="middle" fill="#555">Thread（執行緒）= process 裡最小的執行單位，各自有自己的工作和執行路徑</text>
+</svg></div></body></html>

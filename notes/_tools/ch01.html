@@ -1,0 +1,124 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#fff;font-family:"WenQuanYi Zen Hei",sans-serif}
+.d{display:inline-block;padding:16px;background:#fffdf5;border:1px solid #e5dcc0;margin:10px}
+svg text{font-family:"WenQuanYi Zen Hei",sans-serif}
+svg .code, svg .code text{font-family:"DejaVu Sans Mono",monospace}
+</style></head><body>
+
+<!-- 1 直譯 vs 編譯 -->
+<div class="d" id="interp"><svg width="760" height="250" viewBox="0 0 760 250">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<text x="10" y="28" font-size="20" fill="#1f5fbf" font-weight="bold">直譯式（Python）</text>
+<rect x="10" y="45" width="130" height="50" rx="8" fill="#e8f0ff" stroke="#1f5fbf" stroke-width="2"/><text x="75" y="76" font-size="17" text-anchor="middle">程式碼 .py</text>
+<line x1="140" y1="70" x2="215" y2="70" stroke="#333" stroke-width="2" marker-end="url(#ar)"/><text x="178" y="64" font-size="12" text-anchor="middle">一行一行翻</text>
+<rect x="220" y="45" width="130" height="50" rx="8" fill="#e8f0ff" stroke="#1f5fbf" stroke-width="2"/><text x="285" y="76" font-size="17" text-anchor="middle">Byte Code</text>
+<line x1="350" y1="70" x2="425" y2="70" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="430" y="45" width="130" height="50" rx="8" fill="#e8f0ff" stroke="#1f5fbf" stroke-width="2"/><text x="495" y="76" font-size="17" text-anchor="middle">PVM 執行</text>
+<text x="590" y="76" font-size="20" fill="#c0392b" font-weight="bold">較慢</text>
+<text x="10" y="153" font-size="20" fill="#2e8b57" font-weight="bold">編譯式（C/C++）</text>
+<rect x="10" y="170" width="130" height="50" rx="8" fill="#eaf7ee" stroke="#2e8b57" stroke-width="2"/><text x="75" y="201" font-size="17" text-anchor="middle">程式碼 .c</text>
+<line x1="140" y1="195" x2="215" y2="195" stroke="#333" stroke-width="2" marker-end="url(#ar)"/><text x="178" y="189" font-size="12" text-anchor="middle">先整個編譯</text>
+<rect x="220" y="170" width="130" height="50" rx="8" fill="#eaf7ee" stroke="#2e8b57" stroke-width="2"/><text x="285" y="201" font-size="17" text-anchor="middle">機器碼</text>
+<line x1="350" y1="195" x2="425" y2="195" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="430" y="170" width="130" height="50" rx="8" fill="#eaf7ee" stroke="#2e8b57" stroke-width="2"/><text x="495" y="201" font-size="17" text-anchor="middle">CPU 直接跑</text>
+<text x="590" y="201" font-size="20" fill="#2e8b57" font-weight="bold">較快</text>
+</svg></div>
+
+<!-- 2 CPU cycle -->
+<div class="d" id="cycle"><svg width="420" height="330" viewBox="0 0 420 330">
+<defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+<text x="210" y="28" font-size="20" text-anchor="middle" font-weight="bold">CPU 執行循環（一直重複）</text>
+<g font-size="17" text-anchor="middle">
+<rect x="140" y="45" width="140" height="56" rx="10" fill="#fff3d6" stroke="#d68910" stroke-width="2"/><text x="210" y="70">① Fetch</text><text x="210" y="92" font-size="14">從記憶體取指令</text>
+<rect x="275" y="140" width="135" height="56" rx="10" fill="#fff3d6" stroke="#d68910" stroke-width="2"/><text x="342" y="165">② Decode</text><text x="342" y="187" font-size="14">解讀指令</text>
+<rect x="140" y="240" width="140" height="56" rx="10" fill="#fff3d6" stroke="#d68910" stroke-width="2"/><text x="210" y="265">③ Execute</text><text x="210" y="287" font-size="14">執行運算</text>
+<rect x="10" y="140" width="135" height="56" rx="10" fill="#fff3d6" stroke="#d68910" stroke-width="2"/><text x="77" y="165">④ Store</text><text x="77" y="187" font-size="14">結果存回記憶體</text>
+</g>
+<path d="M285,80 Q340,95 342,135" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#ar2)"/>
+<path d="M342,200 Q340,255 287,265" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#ar2)"/>
+<path d="M135,265 Q80,255 77,202" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#ar2)"/>
+<path d="M77,135 Q80,90 135,78" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#ar2)"/>
+</svg></div>
+
+<!-- 3 variables refer to objects + namespace -->
+<div class="d" id="var"><svg width="720" height="300" viewBox="0 0 720 300">
+<defs><marker id="ar3" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker></defs>
+<text x="10" y="28" font-size="19" font-weight="bold">變數 = 名字（標籤），指向記憶體裡的物件</text>
+<g class="code" font-size="18">
+<text x="10" y="85">a = 5</text><text x="10" y="155">b = 3.4</text><text x="10" y="225">c = 'hello'</text></g>
+<g font-size="20" text-anchor="middle" class="code">
+<rect x="160" y="60" width="50" height="38" rx="6" fill="#e8f0ff" stroke="#1f5fbf" stroke-width="2"/><text x="185" y="86">a</text>
+<rect x="160" y="130" width="50" height="38" rx="6" fill="#e8f0ff" stroke="#1f5fbf" stroke-width="2"/><text x="185" y="156">b</text>
+<rect x="160" y="200" width="50" height="38" rx="6" fill="#e8f0ff" stroke="#1f5fbf" stroke-width="2"/><text x="185" y="226">c</text>
+</g>
+<line x1="210" y1="79" x2="290" y2="79" stroke="#1f5fbf" stroke-width="2.5" marker-end="url(#ar3)"/>
+<line x1="210" y1="149" x2="290" y2="149" stroke="#1f5fbf" stroke-width="2.5" marker-end="url(#ar3)"/>
+<line x1="210" y1="219" x2="290" y2="219" stroke="#1f5fbf" stroke-width="2.5" marker-end="url(#ar3)"/>
+<rect x="285" y="45" width="150" height="215" rx="10" fill="none" stroke="#999" stroke-dasharray="6 4"/>
+<text x="360" y="285" font-size="14" text-anchor="middle" fill="#666">記憶體（RAM）裡的物件</text>
+<g font-size="18" text-anchor="middle" class="code">
+<circle cx="360" cy="79" r="24" fill="#fdecea" stroke="#c0392b" stroke-width="2"/><text x="360" y="85">5</text>
+<circle cx="360" cy="149" r="24" fill="#fdecea" stroke="#c0392b" stroke-width="2"/><text x="360" y="155">3.4</text>
+<ellipse cx="360" cy="219" rx="55" ry="24" fill="#fdecea" stroke="#c0392b" stroke-width="2"/><text x="360" y="225">'hello'</text>
+</g>
+<text x="480" y="60" font-size="16" font-weight="bold">命名空間（對照表）</text>
+<g font-size="17">
+<rect x="480" y="72" width="220" height="36" fill="#f3f3f3" stroke="#555"/><line x1="580" y1="72" x2="580" y2="252" stroke="#555"/>
+<text x="530" y="96" text-anchor="middle">Name</text><text x="640" y="96" text-anchor="middle">Value</text>
+<rect x="480" y="108" width="220" height="48" fill="none" stroke="#555"/><rect x="480" y="156" width="220" height="48" fill="none" stroke="#555"/><rect x="480" y="204" width="220" height="48" fill="none" stroke="#555"/>
+<g class="code" text-anchor="middle"><text x="530" y="138">a</text><text x="640" y="138">5</text><text x="530" y="186">b</text><text x="640" y="186">3.4</text><text x="530" y="234">c</text><text x="640" y="234">'hello'</text></g>
+</g>
+</svg></div>
+
+<!-- 4 a = a + 1 -->
+<div class="d" id="assign"><svg width="640" height="190" viewBox="0 0 640 190">
+<defs><marker id="ar4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+<text x="10" y="28" font-size="19" font-weight="bold">= 是「指定」：先算右邊，再放進左邊</text>
+<text x="40" y="95" font-size="34" class="code">a  =  a + 1</text>
+<rect x="112" y="62" width="160" height="46" rx="8" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<text x="225" y="140" font-size="16" text-anchor="middle" fill="#c0392b">① 先算：5 + 1 = 6</text>
+<path d="M140,60 Q100,25 52,62" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#ar4)"/>
+<text x="20" y="140" font-size="16" fill="#c0392b">② 存回 a</text>
+<text x="350" y="75" font-size="16">（原本 a = 5）</text>
+<text x="350" y="105" font-size="18" fill="#1f5fbf" font-weight="bold">結果：a 變成 6</text>
+<text x="10" y="178" font-size="15" fill="#666">簡寫：a += 1　（-=、*=、/= 同理）</text>
+</svg></div>
+
+<!-- 5 type conversion -->
+<div class="d" id="conv"><svg width="700" height="300" viewBox="0 0 700 300">
+<defs><marker id="ar5" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+<marker id="ar5r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+<text x="10" y="28" font-size="19" font-weight="bold">型態轉換：input() 拿到的是 str，要先轉才能算</text>
+<g font-size="20" text-anchor="middle">
+<rect x="270" y="50" width="160" height="60" rx="10" fill="#fff3d6" stroke="#d68910" stroke-width="2"/><text x="350" y="78">str 字串</text><text x="350" y="100" font-size="15" class="code">'2'  '2.1'</text>
+<rect x="40" y="200" width="160" height="60" rx="10" fill="#e8f0ff" stroke="#1f5fbf" stroke-width="2"/><text x="120" y="228">int 整數</text><text x="120" y="250" font-size="15" class="code">2</text>
+<rect x="500" y="200" width="160" height="60" rx="10" fill="#eaf7ee" stroke="#2e8b57" stroke-width="2"/><text x="580" y="228">float 浮點數</text><text x="580" y="250" font-size="15" class="code">2.0  2.1</text>
+</g>
+<g font-size="14" class="code">
+<line x1="280" y1="110" x2="160" y2="195" stroke="#333" stroke-width="2" marker-end="url(#ar5)"/><text x="140" y="145">int('2') → 2</text>
+<text x="40" y="168" fill="#c0392b">int('2.1') ✗ 錯誤</text>
+<line x1="420" y1="110" x2="540" y2="195" stroke="#333" stroke-width="2" marker-end="url(#ar5)"/><text x="490" y="145">float('2.1') → 2.1</text>
+<line x1="200" y1="222" x2="495" y2="222" stroke="#333" stroke-width="2" marker-end="url(#ar5)"/><text x="350" y="214" text-anchor="middle">float(2) → 2.0</text>
+<line x1="500" y1="245" x2="205" y2="245" stroke="#c0392b" stroke-width="2" marker-end="url(#ar5r)"/><text x="350" y="272" text-anchor="middle" fill="#c0392b">int(2.9) → 2（直接砍小數，不四捨五入）</text>
+<text x="350" y="135" text-anchor="middle" fill="#666">str(x) 都能轉回字串</text>
+</g>
+</svg></div>
+
+<!-- 6 / // % -->
+<div class="d" id="div"><svg width="680" height="250" viewBox="0 0 680 250">
+<text x="10" y="28" font-size="19" font-weight="bold">7 顆蘋果分給 2 個人：三種除法</text>
+<g fill="#e74c3c" stroke="#a93226" stroke-width="1.5">
+<circle cx="40" cy="80" r="15"/><circle cx="78" cy="80" r="15"/><circle cx="116" cy="80" r="15"/>
+<circle cx="40" cy="130" r="15"/><circle cx="78" cy="130" r="15"/><circle cx="116" cy="130" r="15"/>
+<circle cx="235" cy="105" r="15"/></g>
+<text x="145" y="86" font-size="15">人 1</text><text x="145" y="136" font-size="15">人 2</text>
+<rect x="20" y="58" width="117" height="44" rx="8" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-dasharray="5 3"/>
+<rect x="20" y="108" width="117" height="44" rx="8" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="235" y="140" font-size="14" text-anchor="middle" fill="#c0392b">剩 1 顆</text>
+<g font-size="20" class="code">
+<text x="290" y="80">7 / 2  → 3.5</text><text x="290" y="130" fill="#1f5fbf">7 // 2 → 3</text><text x="290" y="180" fill="#c0392b">7 % 2  → 1</text></g>
+<g font-size="16"><text x="490" y="80">一般除法（一定是 float）</text><text x="490" y="130" fill="#1f5fbf">每人拿幾顆（商）</text><text x="490" y="180" fill="#c0392b">剩下幾顆（餘數）</text></g>
+<text x="10" y="232" font-size="15" fill="#666">★ 拆位數：42139 // 10 → 4213（砍掉個位），42139 % 10 → 9（取出個位）</text>
+</svg></div>
+
+</body></html>
