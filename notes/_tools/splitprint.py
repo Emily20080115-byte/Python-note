@@ -1,6 +1,10 @@
 # 把 md 拆成：手抄版（程式換成編號提示）＋ 程式碼列印版
 import re, sys
 src, hand_out, code_out, chap = sys.argv[1:5]
+import os
+skip_ids = set()
+if len(sys.argv) > 5 and os.path.exists(sys.argv[5]):
+    skip_ids = {x.strip() for x in open(sys.argv[5]) if x.strip()}
 L = open(src).read().split('\n')
 def sp(l):
     m = re.match(r'^(>\s?)', l); return (m.group(1) if m else ''), (l[len(m.group(1)):] if m else l)
@@ -46,6 +50,13 @@ while i < len(L):
             else: break
         k += 1
         label = f'程式 {chap}-{k}'
+        if f'{chap}-{k}' in skip_ids:
+            # 刪掉：手抄版也拿掉緊接在前面的「✏️／💻」題目標題
+            j = len(hand) - 1
+            while j >= 0 and sp(hand[j])[1].strip() == '': j -= 1
+            if j >= 0 and re.match(r'^>\s?\*\*(✏️|💻)', hand[j]):
+                del hand[j:]
+            continue
         sec = h3 or h2
         if sec != emitted_sec:
             code.append(f'## {h2}' + (f'　›　{h3}' if h3 else '')); code.append(''); emitted_sec = sec

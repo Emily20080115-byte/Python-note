@@ -2,7 +2,7 @@
 # usage: mk2.sh <basename> <chap label>  → 手抄版 PDF（notes/<basename>.pdf）＋ 程式碼版（/tmp/build/<basename>.code.pdf）
 set -e
 N=/mnt/project-files/notes
-python3 /tmp/nb/splitprint.py "$N/$1.md" "/tmp/build/$1.hand.md" "/tmp/build/$1.code.md" "$2" >/dev/null
+python3 /tmp/nb/splitprint.py "$N/$1.md" "/tmp/build/$1.hand.md" "/tmp/build/$1.code.md" "$2" "$N/_tools/純程式碼_刪除編號.txt" >/dev/null
 cd /tmp/build
 for v in hand code; do
   python3 /tmp/nb/nbrender.py "$1.$v.md" "$1.$v.nb.md"

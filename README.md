@@ -6,7 +6,6 @@
 - 程式碼列印版（全部程式碼＋執行結果，直接印出來貼）：[notes/Python程式碼_列印版.pdf](notes/Python程式碼_列印版.pdf)
 - 純程式碼（只有程式和執行結果，沒有說明文字，左上小字是編號）：[notes/Python純程式碼.pdf](notes/Python純程式碼.pdf)
 - 各章（Markdown，附圖）：
-  - [Ch0 電腦科學入門](notes/ch00_電腦科學入門.md)
   - [Ch1 Python 入門 & 基本觀念](notes/ch01_開始.md)
   - [Ch2 流程控制](notes/ch02_流程控制.md)
   - [Ch3–4 演算法與字串](notes/ch03_04_演算法與字串.md)
